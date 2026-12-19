@@ -70,6 +70,11 @@ Kontrollera de exakta skripten i `package.json`; i stort sett:
   `gh pr create`. Vänta sedan: Carl August granskar och slår ihop själv,
   oftast från telefonen. Slå aldrig ihop själv (`gh pr merge`) och försök
   inte gå runt regeln, inte heller om en push nekas.
+- En PR kan inte slås ihop förrän kontrollen **test** är grön
+  (`.github/workflows/test.yml`: `npm ci`, `tsc`, `npm test` och
+  `npm run build`), och grenen måste vara i fas med `main`. Se att
+  kontrollen går igenom (`gh pr checks`) innan du säger att PR:en är klar;
+  fallerar den, rätta på samma gren.
 - **"Push godkänd"** betyder att du får pusha din gren och öppna PR:en,
   aldrig att pusha till `main`.
 - PR-titeln blir commit-meddelandet på `main` efter squash: skriv den som
