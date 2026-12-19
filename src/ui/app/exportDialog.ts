@@ -471,7 +471,7 @@ export function installExportDialog(app: AppContext, deps: { image: (src: { asse
       const extra = r.skipped.length ? ` Hoppade över: ${r.skipped.join('; ')}.` : '';
       const total = kb(r.files.reduce((s, f) => s + f.data.length, 0));
       const what = `${r.files.length} ${r.files.length === 1 ? 'fil' : 'filer'} (${total})`;
-      if (import.meta.env.MODE === 'artifact') return finish('Förhandsvisningen kan inte spara filer. Det fungerar i versionen på webbhotellet.');
+      if (import.meta.env.MODE === 'artifact') return finish('Förhandsvisningen kan inte spara filer. Det fungerar i appen på cad-apa.danaid.cloud.');
       if (dir) {
         status.textContent = 'Skriver filerna …';
         await writeToFolder(dir, r.files);

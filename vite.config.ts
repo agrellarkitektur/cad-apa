@@ -20,11 +20,11 @@ function sourceCommit(): string {
 
 /**
  * Två byggen:
- *  - `npm run build`    → dist/ för webbhotellet (PWA, kan installeras, fungerar offline)
+ *  - `npm run build`    → dist/ för servern (PWA, kan installeras, fungerar offline)
  *  - `npm run preview:artifact` → en enda HTML-fil för snabb förhandsvisning
  *
  * `base: './'` gör att appen fungerar i vilken mapp som helst på servern,
- * t.ex. agrellarkitektur.se/cad-apa/.
+ * t.ex. example.se/cad-apa/ (cad-apa.danaid.cloud har den i roten).
  */
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');

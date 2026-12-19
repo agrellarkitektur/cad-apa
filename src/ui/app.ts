@@ -25,7 +25,6 @@ import { renderHighlight } from './highlight';
 import { MeasureBox } from './measureBox';
 import { FeedbackDialog } from './feedbackDialog';
 import { installAboutDialog } from './app/aboutDialog';
-import { installMoveNotice } from './app/moveNotice';
 import { PropertiesPanel } from './propertiesPanel';
 import { Selection } from './selection';
 import { isNarrow } from './sheet';
@@ -274,7 +273,7 @@ export async function mountApp(root: HTMLElement, brand: Brand): Promise<void> {
     store,
     async (style) => {
       if (import.meta.env.MODE === 'artifact') {
-        hint('Förhandsvisningen kan inte spara filer. Det fungerar i versionen på webbhotellet.', 4000);
+        hint('Förhandsvisningen kan inte spara filer. Det fungerar i appen på cad-apa.danaid.cloud.', 4000);
         return;
       }
       const r = await saveTextFile(JSON.stringify(style, null, 1), style.name, 'json', 'Stilbok');
@@ -384,8 +383,6 @@ export async function mountApp(root: HTMLElement, brand: Brand): Promise<void> {
   const feedbackDialog = new FeedbackDialog(brand.name, brand.feedbackFallback ?? '');
   root.appendChild(feedbackDialog.el);
   const about = installAboutDialog(root, brand);
-  // Flytten till cad-apa.danaid.cloud (0.12.5.3): raden på den gamla adressen.
-  installMoveNotice(brand.fileExtension, (t, ms) => hint(t, ms));
 
   // Tillfälliga mått när en vägg är markerad.
   const tempDims = new TempDims(canvas, store);
