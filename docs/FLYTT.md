@@ -1,9 +1,48 @@
 # Flytt av cad-apa till cad-apa.danaid.cloud
 
 Underlag till cad-apa-sessionen, sammanställt 18 november 2026 utifrån flytten av
-Höjdkurvor (15–17 november), uppdaterat 19 november. Lägg gärna filen i cad-apa-repot som `docs/FLYTT.md`.
+Höjdkurvor (15–17 november), uppdaterat 19 november och 19 december. Lägg gärna filen i cad-apa-repot som `docs/FLYTT.md`.
 
-## Läget just nu
+## Läget 19 december 2026: webbhotellet är avslutat
+
+- **Webbhotellet hos Loopia är avslutat** (Carl August 19 december).
+  agrellarkitektur.se/cad-apa/ och /terrang/ finns inte längre. cad-apa
+  finns bara på <https://cad-apa.danaid.cloud/>.
+- **Publiceringen:** bara `publicera-vps.yml` (rsync till VPS:en). FTP-
+  arbetsflödet `publicera.yml` är borttaget; den sista körningen fallerade
+  med `530 Login authentication failed`. Secrets `FTP_SERVER`,
+  `FTP_USERNAME`, `FTP_PASSWORD` och `FTP_DIR` används inte längre och kan
+  tas bort under Settings → Secrets (Carl August).
+- **Steg 10 i tabellen nedan utgår till största delen:** den gamla adressen
+  kan inte få en omdirigering eller en `index.html` när webbhotellet är
+  borta. Autosparade projekt som bara fanns i webbläsaren på den gamla
+  adressen går inte att hämta längre.
+- **Kvar:** steg 8 (provning på den nya adressen), steg 9 i Höjdkurvors repo
+  (`cadApaUrl` måste peka på den nya adressen nu, och dess FTP-publicering
+  tas bort), `url` i `apps/cad-apa/app.json`, och städningen nedan.
+- **Öppen fråga: e-posten.** msmtp på VPS:en skickar via Loopias
+  `mailcluster.loopia.se` med kontot kontakt@agrellarkitektur.se, och
+  `feedback-config.php` i `public_html` på webbhotellet är borta. Om
+  e-posten hos Loopia avslutades med webbhotellet slutar synpunkterna komma
+  fram. Prova `https://cad-apa.danaid.cloud/feedback.php` och skicka en
+  synpunkt.
+
+### Kvar i koden (liten städning, en egen PR)
+- `src/ui/app/moveNotice.ts` (raden *cad-apa flyttar*), dess test i
+  `tests/v01253.test.ts` och anropet i `src/ui/app.ts` kan tas bort; den
+  gamla adressen finns inte. `allLocalEntries` i `localStore.ts` behålls om
+  något annat använder den.
+- `HOJDKURVOR_ORIGINS` i `src/ui/app/site.ts`: `https://agrellarkitektur.se`
+  och `https://www.agrellarkitektur.se` kan strykas.
+- Texten *Det fungerar i versionen på webbhotellet* (`app.ts`, `files.ts`,
+  `exportDialog.ts`) och kommentarer i `main.ts` och `vite.config.ts`.
+- `release.yml` heter *Bygg för webbhotellet* och zip-filens text talar om
+  webbhotellet; byt namn och text (zip-filen kan vara kvar för den som vill
+  ha appen på egen server).
+- `docs/ARKITEKTUR.md` och `docs/UTVECKLING.md` nämner webbhotellet på
+  några ställen.
+
+## Läget före 19 december
 
 - **Höjdkurvor** finns på <https://hojdkurvor.se/> (sedan 20 november, samma VPS; i
   `HOJDKURVOR_ORIGINS` från 0.12.5.8), förut <https://hojdkurvor.danaid.cloud/>. Den publiceras dit med
