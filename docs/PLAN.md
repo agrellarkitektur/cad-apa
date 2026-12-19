@@ -268,10 +268,18 @@ cad-apa (*Koordinater, SWEREF och sol* nedan).
 
 ### Flytten till cad-apa.danaid.cloud
 
-Appen flyttar från webbhotellet till VPS:en. Ordningen står i
-[FLYTT.md](FLYTT.md): 0.12.5.2–0.12.5.3 och 0.12.5.8 är gjorda, kvar är
-Carl Augusts provning (steg 8), Höjdkurvor (steg 9) och efter en tid
-omdirigeringen och borttagningen av FTP (steg 10).
+Appen har flyttat från webbhotellet till VPS:en. Ordningen står i
+[FLYTT.md](FLYTT.md): 0.12.5.2–0.12.5.3 och 0.12.5.8 är gjorda.
+Webbhotellet hos Loopia avslutades 19 december; FTP-publiceringen och
+raden *cad-apa flyttar* är borttagna, och ingen omdirigering görs.
+
+**Claudes val (19 december):** städningen efter webbhotellet
+(`moveNotice.ts`, agrellarkitektur.se i `HOJDKURVOR_ORIGINS`, texterna
+om webbhotellet, `release.yml` heter *Bygg och släpp*) höjer inte
+versionen: inget av det syns på den nya adressen (texten *Det fungerar i
+appen på cad-apa.danaid.cloud* visas bara i demon). Nästa lediga är
+fortfarande 0.12.5.10. README:s avsnitt *Publicera på webbhotellet* står
+kvar, för den som vill lägga upp zip-filen på ett eget webbhotell.
 
 ### Efter 0.7
 

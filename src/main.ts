@@ -26,7 +26,7 @@ mountApp(root, brand).catch((err) => void showRescue(root, err, brand.fileExtens
 if (import.meta.env.PROD && import.meta.env.MODE !== 'artifact' && 'serviceWorker' in navigator) {
   import('virtual:pwa-register')
     .then(({ registerSW }) => {
-      // Finns en ny version på webbhotellet visas en rad som laddar om till den.
+      // Finns en ny version på servern visas en rad som laddar om till den.
       const update = registerSW({
         immediate: true,
         onNeedRefresh() {

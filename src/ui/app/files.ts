@@ -87,7 +87,7 @@ export function installFiles(app: AppContext, brand: Brand, start: { saved: Loca
 
   async function saveNow(as: boolean): Promise<void> {
     if (import.meta.env.MODE === 'artifact') {
-      app.hint('Förhandsvisningen kan inte spara filer. Det fungerar i versionen på webbhotellet.', 4000);
+      app.hint('Förhandsvisningen kan inte spara filer. Det fungerar i appen på cad-apa.danaid.cloud.', 4000);
       return;
     }
     const doc = app.store.doc;

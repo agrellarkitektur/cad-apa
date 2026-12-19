@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Carl August Agrell / Agrell Arkitektur
-# Bygger programmet och lägger en färdig zip för webbhotellet på varje release.
+# Bygger programmet och lägger en färdig zip på varje release, för den som
+# vill lägga upp cad-apa på ett eget webbhotell.
 #
 # Så används den (sedan 0.12.5.4): ingenting behöver göras. Vid varje push
 # till main läses versionen i package.json; finns ingen release v<version>
@@ -10,10 +11,10 @@
 # tagg v* gör samma sak för just den taggen. En release som görs för hand under
 # Releases på GitHub fungerar som förut. Efter någon minut ligger
 # cad-apa-v0.12.5.4.zip under Assets på releasen. Den kan också köras för hand
-# under Actions → "Bygg för webbhotellet" → "Run workflow"; då hamnar zip-filen
+# under Actions → "Bygg och släpp" → "Run workflow"; då hamnar zip-filen
 # under körningens Artifacts i stället.
 
-name: Bygg för webbhotellet
+name: Bygg och släpp
 
 on:
   push:
@@ -75,13 +76,13 @@ jobs:
           NAME="cad-apa-$TAG"
           NAME="${NAME//\//-}"
           # Zip-filen innehåller en mapp som heter cad-apa, färdig att lägga
-          # på webbhotellet så att adressen blir …/cad-apa/.
+          # på ett webbhotell så att adressen blir …/cad-apa/.
           mkdir -p package
           cp -r dist package/cad-apa
           cat > package/cad-apa/LASMIG.txt <<TXT
           cad-apa ${TAG}
 
-          Ladda upp mappen cad-apa till webbhotellet, till exempel bredvid
+          Ladda upp mappen cad-apa till ditt webbhotell, till exempel bredvid
           index.html för din webbplats. Programmet finns sedan på
           https://din-domän.se/cad-apa/
 
@@ -113,5 +114,5 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: cad-apa-webbhotell
+          name: cad-apa-zip
           path: ${{ steps.zip.outputs.file }}

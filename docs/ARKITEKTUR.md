@@ -31,7 +31,7 @@ Sju principer styr resten av arkitekturen. Håller man fast vid dem kan delarna 
 4. **Ett gemensamt format för allt i 2D.** Objekten översätts till ritningsprimitiver: linjer, bågar, ytor och text, var och en med penna och linjetyp. Samma primitiver ritas på skärmen, i PDF:en och i DXF:en, så det du ser är det du får ut.
 5. **Vertikala extruderingar räcker långt.** Väggar, bjälklag och rum är 2D-former som lyfts till en höjd. Ett hål för en dörr görs genom att dela väggen i bitar runt öppningen. Därför behövs ingen tung CAD-kärna i demot.
 6. **Biblioteket är data.** Dörrar, fönster och möbler beskrivs i egna filer med parametrar. Nya objekt kan läggas till utan att röra programkoden.
-7. **Bara webbläsaren.** Allt körs lokalt och ingen server behövs. Appen publiceras som statiska filer på ditt webbhotell, och en ny version gäller vid nästa omladdning.
+7. **Bara webbläsaren.** Allt körs lokalt och ingen server behövs. Appen publiceras som statiska filer på en server (cad-apa.danaid.cloud, eller ett eget webbhotell med zip-filen), och en ny version gäller vid nästa omladdning.
 
 ## Moduler och dataflöde
 

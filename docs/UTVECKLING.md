@@ -251,9 +251,9 @@ ur överlämningen i 0.10.23).
 
 - Repot är `agrellarkitektur/cad-apa`. Bygga och testa: se CLAUDE.md.
   Commit avslutas med raderna som sessionen anger (Co-Authored-By och, om
-  sessionen har en, Claude-Session), sedan `git fetch origin main` och
-  `git push origin HEAD:main`. Pushen publicerar på webbhotellet; följ
-  körningen med `gh run list` (loggarna går inte att läsa härifrån, men
+  sessionen har en, Claude-Session). Arbetet görs i en egen gren med en
+  pull request mot `main` (se CLAUDE.md); när den slås ihop publiceras den
+  på https://cad-apa.danaid.cloud/. Följ körningen med `gh run list` (loggarna går inte att läsa härifrån, men
   status syns). Releaser (zip) gör Carl August själv om han vill.
 - En egen gren i den grunda klonen: `git push -u origin <gren>`, och
   sedan `git config --add remote.origin.fetch
@@ -261,7 +261,7 @@ ur överlämningen i 0.10.23).
   <gren>`, så att grenen spåras.
 - Titta på resultatet: `npm run build`, servera `dist/` med
   `python3 -m http.server 8765` och styr med Playwright (Python). Det är
-  samma bygge som hamnar på webbhotellet. `window.bacchus` har `store`,
+  samma bygge som hamnar på servern. `window.bacchus` har `store`,
   `view`, `selection`, `ui`, `modifier`, `smartMenu`, `view3d`, `plan`, `sheets`,
   `plot`, `setTool`, `setMode` och `goTo` (t.ex.
   `goTo({kind:'marker', id:'sektion-a'})`, `goTo({kind:'sheet', id})`).
@@ -634,9 +634,9 @@ Det som är känt men lämnat, per version (flyttat hit ur överlämningen i
   de andra planerna. Beskärningen tar bort kartobjekt utan någon punkt i
   rutan (en gräns som bara korsar den försvinner). Licenstexten kommer
   med på bladen bara där `{licens}` står i en text (0.10.8).
-- **Synpunkter på webbhotellet:** formuläret skickar (sedan 0.8.2) och
-  breven kommer fram till webbposten hos Loopia, men nådde inte Gmail.
-  0.8.6 sätter kuvertavsändaren; se *Att fråga Carl August om*.
+- **Synpunkter:** formuläret skickas från VPS:en med msmtp (se
+  `docs/FLYTT.md`); breven kan komma fram till Gmail med upp till en
+  timmes fördröjning.
 - **Följ sektionen** klipper 3D, men caps (snittytorna) saknas medan en stor
   sektion räknas i tråden.
 - **2D på arbetsblad följer tillstånden** som 2D i planen (mallblad gör det
@@ -814,14 +814,10 @@ förut; vid nästa huvudversion flyttas de klara till arkivet.
 
 ## Flytten till cad-apa.danaid.cloud (0.12.5.3, format 28)
 
-- `src/ui/app/moveNotice.ts`: raden överst på den gamla adressen
-  (`showsMoveNotice`: agrellarkitektur.se och www., eller `?flytt`), samma
-  `.update-bar` som *En ny version finns* med klassen `move-bar`.
-  `moveFiles` gör filerna ur `allLocalEntries()` i `localStore.ts`
-  (nycklarna `current`, `stilboksmall` och `unreadable-*`; annat hoppas
-  över). En fil sparas som den är, fler i en zip (`writeZip`). Test i
-  `tests/v01253.test.ts`. Tas bort när den gamla adressen är en
-  omdirigering (steg 10 i `docs/FLYTT.md`).
+- Raden *cad-apa flyttar* på den gamla adressen (`moveNotice.ts`) är
+  borttagen sedan webbhotellet avslutades (december 2026).
+  `allLocalEntries()` i `localStore.ts` finns kvar (används av de
+  undanlagda autosparen).
 - `vite.config.ts`: `navigateFallbackDenylist: [/\.php$/]`, så att
   `feedback.php` når servern när man navigerar dit.
 

@@ -509,13 +509,11 @@ adress på den nya domänen.
 ### Göra en ny version (för den som utvecklar)
 
 Höj versionen i `package.json` och `src/core/engine.ts`, skriv vad som är nytt
-här i README och skicka upp ändringarna. Sedan 0.8.13 laddas varje push till
-`main` upp till webbhotellet med FTP (`.github/workflows/publicera.yml`, med
-uppgifterna i repots secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` och
-`FTP_DIR`). En zip för den som vill lägga upp själv: gå till *Releases → Draft a new
-release*, skriv en ny tagg som `v0.6.3`, och tryck *Publish release*. Efter
-några minuter har GitHub byggt programmet, kört testerna och lagt
-`cad-apa-v0.6.3.zip` på releasen (se `.github/workflows/release.yml`).
+här i README och öppna en pull request mot `main`. Den provas av
+`.github/workflows/test.yml`. När den slås ihop publiceras programmet på
+https://cad-apa.danaid.cloud/ (`.github/workflows/publicera-vps.yml`), och
+en ny version i `package.json` får en release med zip-filen
+(`.github/workflows/release.yml`).
 
 Vill man bygga själv: `npm install` och `npm run build`. Innehållet i `dist/`
 är då detsamma som i zip-filens mapp `cad-apa`.
@@ -546,7 +544,7 @@ src/
 tests/        tester för kärnan, planen och filformatet
 docs/         arkitektur och byggordning, utvecklarguide
 LICENSES/     licenstexterna för det som kommer från andra (se THIRD-PARTY.md)
-.github/      bygget som lägger en zip för webbhotellet på varje release
+.github/      provningen av pull requests, publiceringen och zip-filen på varje release
 ```
 
 ## Licens
