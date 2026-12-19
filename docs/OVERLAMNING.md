@@ -106,17 +106,17 @@ Carl Augusts provning av 0.12–0.12.5.9, sedan **Förarbete för IFC** och
   (CLA, avtalet om undantag), revisorn (Swish-bidragen). Sisyfos och
   Höjdkurvor görs i sina egna sessioner efter avsnittet *Så gjordes det i
   cad-apa* i `docs/LICENS.md`.
-- **Flytten till cad-apa.danaid.cloud** (`docs/FLYTT.md`, tabellen *Ordning
-  för flytten*): 0.12.5.2 (18 november) tar emot Höjdkurvor från
-  hojdkurvor.danaid.cloud och publicerar parallellt till VPS:en. **0.12.5.3**
-  (19 november, samma format 28): raden *cad-apa flyttar* på den gamla
-  adressen med *Spara som fil* (`src/ui/app/moveNotice.ts`,
-  `allLocalEntries` i `localStore.ts`; `?flytt` visar den var som helst),
-  `MIME-Version: 1.0` i `feedback.php`, `navigateFallbackDenylist` för
-  `.php` i `vite.config.ts`. Testerna: 1006. Provat i Playwright mot
-  `dist/` (en fil, zip med mall och trasigt autospar, tomt, stäng). Kvar:
-  Carl Augusts provning (steg 8), sedan Höjdkurvor (steg 9) och efter en
-  tid omdirigeringen och borttagningen av FTP (steg 10).
+- **Flytten till cad-apa.danaid.cloud** (`docs/FLYTT.md`): **webbhotellet
+  hos Loopia är avslutat** (Carl August 19 december). cad-apa finns bara på
+  https://cad-apa.danaid.cloud/ och publiceras bara med
+  `publicera-vps.yml`; `publicera.yml` (FTP) är borttagen. Den gamla
+  adressen agrellarkitektur.se/cad-apa/ finns inte längre, så ingen
+  omdirigering görs. Kvar: Carl Augusts provning på den nya adressen
+  (steg 8), Höjdkurvor (steg 9, i Höjdkurvors repo: `cadApaUrl` och dess
+  FTP-publicering) och en liten städning i cad-apa (*Kvar i koden* i
+  FLYTT.md). Öppen fråga: går e-posten för synpunkter (msmtp via Loopias
+  `mailcluster.loopia.se` med kontakt@) fortfarande, eller avslutades den
+  med webbhotellet?
 - **IFC-utredningen är klar** (13 november, en egen chatt, ingen kod i
   appen): **`cad-apa-ifc-utredning.md`** i projektet är specifikationen för
   **0.12.6 IFC** (stor, en session) och **0.12.6.1 IFC, resten**
@@ -177,10 +177,7 @@ Carl Augusts provning av 0.12–0.12.5.9, sedan **Förarbete för IFC** och
   och projektdokumenten; samma format 28). Areastämpeln i planen räknades
   inte om när ett markobjekt ändrades (`planReads` i `src/elements/area.ts`
   saknade `Ground` och `Terrain`; test i `tests/v0124.test.ts`).
-  `publicera.yml` har `security: strict` och uppladdningssteget låst på en
-  commit; **går en publicering inte igenom på certifikatet**, skriv
-  leverantörens värdnamn i secret `FTP_SERVER` (inte tillbaka till `loose`
-  utan att fråga). README:s exempel för `feedback-config.php` har
+  README:s exempel för `feedback-config.php` har
   exempeladresser. Testerna: 997. Kvar från granskningen, till
   *Granskning efter 0.12*: byggverktygens sårbarhetsvarningar (via
   `vite-plugin-pwa`, följer inte med i appen), huvudpaketet på 1,77 MB och
@@ -263,16 +260,12 @@ Carl Augusts provning av 0.12–0.12.5.9, sedan **Förarbete för IFC** och
   ströks alla frågor om 0.11 och äldre**, utom sju som inte märks vid
   vanlig provning. Samla inte på frågor igen: ställ högst tre per version,
   bara sådant som ändrar ritningen eller en uträkning.
-- **Publicering:** varje push till `main` laddas upp med
-  `.github/workflows/publicera.yml` (FTPS; secrets `FTP_SERVER`,
-  `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR` =
-  `/agrellarkitektur.se/public_html/cad-apa/`). Se efter med `gh run list`.
-  Sedan 0.12.5.2 publiceras den också till cad-apa.danaid.cloud med
-  `.github/workflows/publicera-vps.yml` (rsync, secret `APPS_SSH_KEY`;
-  hoppar över tills nyckeln finns). Flytten och ordningen står i
-  `docs/FLYTT.md`.
-  Halvfärdigt arbete kan läggas på en egen gren, så att det inte
-  publiceras. Skrivrätten till repot kan behöva godkännas i sessionen.
+- **Publicering:** varje push till `main` (alltså varje sammanslagen PR)
+  publiceras på https://cad-apa.danaid.cloud/ med
+  `.github/workflows/publicera-vps.yml` (rsync, secret `APPS_SSH_KEY`).
+  Se efter med `gh run list` (*Publicera på VPS:en*). FTP till
+  webbhotellet finns inte längre (`docs/FLYTT.md`). Varje PR mot `main`
+  provas av `.github/workflows/test.yml` (kontrollen `test`, obligatorisk).
 - **Färdplan** (Carl August 22 oktober): 0.13 är hans egen provning (han
   ritar ett hus), sedan en inbjuden **alfa** för arkitektvänner, sedan en
   **öppen beta**. **Formatfrysen kommer med den öppna betan.** Inget av
@@ -314,7 +307,8 @@ Carl Augusts provning av 0.12–0.12.5.9, sedan **Förarbete för IFC** och
   (`parse` i `src/storage/format.ts`). Valfria nya parametrar och fält
   har inte krävt ett nytt format (räcket i 0.11.1 inte heller).
 - **Telefonen är inget mål.** Testa på dator (Chrome).
-- **Arbetssätt:** Carl August testar varje version på webbhotellet. Ingen
+- **Arbetssätt:** Carl August testar varje version på
+  https://cad-apa.danaid.cloud/. Ingen
   demo och ingen zip om han inte ber om det. Säg alltid hur stora
   föreslagna ändringar är och om de riskerar att behöva mer än en
   session. Större versioner utreds med en mockup i Claude Design i en
@@ -358,8 +352,10 @@ Kort; detaljerna står i PLAN.md och i `cad-apa-synpunkter.md`.
   ~~0.12.1 DXF~~, ~~0.12.2 Förteckningar~~, ~~0.12.3 Areor~~,
   ~~0.12.4 Areor under snedtak och mark~~, ~~0.12.5 Förteckningen per
   littera~~, ~~0.12.5.1–0.12.5.3~~, ~~0.12.5.4 Licensen~~, ~~Granskning efter 0.12.5.4~~, ~~0.12.5.5 Rättningar ur granskningen~~, ~~0.12.5.6 Granskning efter 0.12~~, ~~0.12.5.7 Summor enligt SS 21054~~ (klara; se tabellen *Klart* i PLAN.md)
-- **Flytten till cad-apa.danaid.cloud**: steg 8–10 i `docs/FLYTT.md`
-  (Carl Augusts provning, Höjdkurvor, sedan omdirigering och FTP bort)
+- **Flytten till cad-apa.danaid.cloud**: ~~webbhotellet och FTP~~
+  (avslutat 19 december); kvar steg 8 (Carl Augusts provning), steg 9
+  (Höjdkurvor) och städningen i koden (*Kvar i koden* i `docs/FLYTT.md`,
+  liten)
 - **Höjdkurvor: ortofotot med i platspaketet** (liten; i Höjdkurvors repo
   och session)
 - ~~Utredning av IFC~~ (13 november, `cad-apa-ifc-utredning.md`)
@@ -398,7 +394,8 @@ och DXF; och om ett autospar läggs undan med besked). Fråga om en DXF
 öppnas i AutoCAD, om provfilen `docs/ifc/provhuset.ifc` öppnats i
 Archicad, Revit och Solibri, och A–E i `cad-apa-ifc-utredning.md` (D
 faller med skikten). Kvar sedan förut: Stöd-texten och CLA Assistant,
-flyttens steg 8 (`docs/FLYTT.md`).
+flyttens steg 8 (`docs/FLYTT.md`), och om e-posten via Loopia fungerar
+efter att webbhotellet avslutades.
 
 **Förarbete för IFC (0.12.5.10)**: PLAN.md, avsnittet med samma namn, och
 `cad-apa-granskning-1126-ifc.md` avsnitt 4 (a–g). Läs IFC-granskningen
@@ -539,8 +536,9 @@ när ämnet kommer upp.)
   och bladens egna skeden försvinner och kommer inte tillbaka när fältet
   töms. Rätt?
 - **Synpunktsformuläret** (fråga 79): breven kommer fram från VPS:en
-  (FLYTT.md), med upp till en timmes fördröjning. Kvar: är fördröjningen
-  godtagbar, och ska den gamla adressen bort? Viktigt före alfan (med
-  drift 9, `feedback.php`).
+  (FLYTT.md), med upp till en timmes fördröjning (godtagbart enligt
+  FLYTT.md). Den gamla adressen är borta sedan 19 december. Kvar: går
+  e-posten via Loopia kvar efter att webbhotellet avslutades? Viktigt före
+  alfan (med drift 9, `feedback.php`).
 - **Trädens status** (till 0.12.8): ska texten "Träd skyddas under
   byggtiden" stå i en förteckning, eller skriver man den själv?

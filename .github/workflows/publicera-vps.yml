@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Carl August Agrell / Agrell Arkitektur
 # Bygger programmet och publicerar det på VPS:en (cad-apa.danaid.cloud) med
-# rsync vid varje push till main. Går parallellt med FTP-publiceringen till
-# webbhotellet (publicera.yml) tills flytten är klar, se docs/FLYTT.md.
+# rsync vid varje push till main. Det är den enda publiceringen sedan
+# webbhotellet hos Loopia avslutades (december 2026), se docs/FLYTT.md.
 # Efter mallen drift/publicera-app.yml i agrellarkitektur/apps.
 #
 # Förutsättningar:
