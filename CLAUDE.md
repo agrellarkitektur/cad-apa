@@ -60,8 +60,9 @@ Kontrollera de exakta skripten i `package.json`; i stort sett:
 ## Git och publicering – viktigast
 
 - **Pusha aldrig till `main`.** Varje push till `main` publiceras direkt
-  till webbhotellet och VPS:en (`publicera.yml`, `publicera-vps.yml`) och
-  skapar en release (`release.yml`). `main` är skyddad med en regel
+  på VPS:en, https://cad-apa.danaid.cloud/ (`publicera-vps.yml`), och
+  skapar en release (`release.yml`). Webbhotellet hos Loopia är avslutat
+  och FTP-publiceringen borttagen (`docs/FLYTT.md`). `main` är skyddad med en regel
   (*skydda main*): direkta pushar och force-pushar nekas, och ändringar
   kommer bara in via en PR som slås ihop med **Squash**.
 - Jobba i en egen gren: `version/0.12.5.10-forarbete-ifc`,
